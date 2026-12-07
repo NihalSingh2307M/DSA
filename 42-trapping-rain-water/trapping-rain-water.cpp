@@ -1,22 +1,31 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int size = height.size();
-        vector<int> left(size);
-        vector<int> right(size);
-         left[0]= height[0];
-         right[height.size()-1] = height[size-1];
-        for(int i =1;i<size;i++){
-            left[i] = max(height[i],left[i-1]);
+        int n = height.size();
+        int left = 0;
+        int right = n -1;
+
+        int leftmax = 0;
+        int rightmax = 0;
+        int totalwater = 0;
+
+        while(left<right){
+            if(height[left]<height[right]){
+                if(height[left] >= leftmax){
+                    leftmax = height[left];
+                }else{
+                    totalwater += leftmax - height[left];
+                }
+                left++;
+            }else{
+                if(height[right]>= rightmax){
+                    rightmax = height[right];
+                }else{
+                    totalwater += rightmax - height[right];
+                }
+                right--;
+            }
         }
-        for(int i=size-2;i>=0;i--){
-              right[i] = max(height[i],right[i+1]);
-        }
-        int area = 0;
-        for(int i=0;i<size;i++){
-            area += min(left[i],right[i]) - height[i];
-            
-        }
-        return area;
+        return totalwater;
     }
 };
